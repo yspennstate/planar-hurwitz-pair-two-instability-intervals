@@ -1,0 +1,532 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\defn}[1]{\phantomsection\label{#1}}
+\setlength{\emergencystretch}{2.5em}
+\newcommand{\file}[1]{\nolinkurl{#1}}
+\hypersetup{pdftitle={Two instability intervals for a switched pair of planar Hurwitz matrices},pdfauthor={Yitzchak Shmalo}}
+
+\title[Two instability intervals for a Hurwitz pair]{Two instability intervals for a switched pair of planar Hurwitz matrices}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\date{December 2026}
+\subjclass[2020]{60J25, 93E15, 37H15, 34F05}
+\keywords{piecewise deterministic Markov process, randomly switched linear system, top Lyapunov exponent, switching rate}
+
+\begin{document}
+\begin{abstract}
+We give two pairs of planar Hurwitz matrices for which random switching is unstable at two separate ranges of the jump rate.
+Here $\dot X_t=A_{I_t}X_t$ in $\R^2$, where $I$ jumps between $0$ and $1$ at rate $r$. Malrieu asked whether $A_0,A_1$ can
+be chosen so that the set of unstable rates is a union of several intervals, and an earlier paper gave such a pair in which
+one matrix is not Hurwitz. For
+$A_0=\bigl(\begin{smallmatrix}-9/20&-1\\1&-9/20\end{smallmatrix}\bigr)$ and
+$A_1=\bigl(\begin{smallmatrix}-9/20&19/20\\-25&-9/20\end{smallmatrix}\bigr)$ the top Lyapunov exponent is negative at
+$r=1/10$, positive at $r=8$, negative at $r=200$, positive at $r=2000$, and positive for all large $r$. In the second pair one
+matrix has real eigenvalues. The signs are
+proved with trigonometric polynomials of degree at most $20$ with rational coefficients. We also show that this cannot happen
+when the trace-free parts $B_0,B_1$ of the two matrices have real nonzero eigenvalues $\pm\rho_0,\pm\rho_1$ and
+$\tr(B_0B_1)\ge-2\rho_0\rho_1$: the set of unstable rates is then empty or a half-line.
+\end{abstract}
+\maketitle
+\markboth{Two instability intervals for a Hurwitz pair}{Two instability intervals for a Hurwitz pair}
+
+\section{Introduction}\label{sec:intro}
+
+Let $A_0,A_1$ be real $2\times2$ matrices, \defn{def:1}let $(I_t)_{t\ge0}$ be the Markov process on $\{0,1\}$ that jumps from $0$ to
+$1$ and from $1$ to $0$ at rate $r>0$, and let $\dot X_t=A_{I_t}X_t$. When the limit
+$\lambda(r)=\lim_{t\to\infty}t^{-1}\log|X_t|$ \defn{def:2}exists almost surely and does not depend on $X_0\neq0$, call $r$
+\emph{unstable} if $\lambda(r)>0$ and \emph{stable} if $\lambda(r)<0$. A matrix is Hurwitz if all its eigenvalues have
+negative real part. Lawley, Mattingly and Reed~\cite{LMR14} and Bena\"im, Le Borgne, Malrieu and Zitt~\cite{BLMZ14}
+showed that switching between two Hurwitz matrices in the plane can be unstable at some rates. After such an example
+Malrieu asks the following \cite[Open question~3]{Mal15}.
+
+\medskip
+\noindent\emph{Is it possible to choose the two $2\times2$ matrices $A_0$ and $A_1$ in such a way that the set of jump
+rates $r$ associated to unstable processes is the union of several intervals?}
+\medskip
+
+The paper~\cite{S1} gives a pair with at least two components in which one matrix is Hurwitz and the other is not, and
+leaves open the case of two Hurwitz matrices. We settle that case.
+
+\begin{theorem}\label{thm:main}
+Let
+\begin{equation}\label{eq:pair}
+A_0=\begin{pmatrix}-9/20&-1\\1&-9/20\end{pmatrix},\qquad A_1=\begin{pmatrix}-9/20&19/20\\-25&-9/20\end{pmatrix}.
+\end{equation}
+Both matrices are Hurwitz, with eigenvalues $-\frac9{20}\pm i$ and $-\frac9{20}\pm\frac{\sqrt{95}}2i$. The exponent
+$\lambda$ exists for every $r>0$ and is continuous, and
+\[
+\lambda(\tfrac1{10})<0,\qquad \lambda(8)>0,\qquad \lambda(200)<0,\qquad \lambda(2000)>0 .
+\]
+Moreover $\lambda(r)\to\sqrt{3/10}-\frac9{20}>0$ as $r\to\infty$. Hence the set of unstable rates is open and has at least two components: a bounded interval
+containing $8$, and an unbounded one.
+\end{theorem}
+
+So slow switching is stable, faster switching is unstable, still faster switching is stable again, and very fast switching is
+unstable. Numerically $\lambda$ has exactly three zeros, and the curve is described in Section~\ref{sec:numerics}. The two matrices
+rotate the plane in opposite senses, and their average has a positive eigenvalue. One rotation is enough.
+
+\begin{theorem}\label{thm:mixed}
+Let
+\begin{equation}\label{eq:mixed}
+A_0=\begin{pmatrix}-2&1\\1&-2\end{pmatrix},\qquad A_1=\begin{pmatrix}-2&-19/20\\400&-2\end{pmatrix}.
+\end{equation}
+Both matrices are Hurwitz, with eigenvalues $-1,-3$ and $-2\pm2\sqrt{95}\,i$. The exponent $\lambda$ exists for every $r>0$ and
+is continuous, and
+\[
+\lambda(1)<0,\qquad \lambda(20)>0,\qquad \lambda(800)<0,\qquad \lim_{r\to\infty}\lambda(r)=\sqrt{401/80}-2>0 .
+\]
+Hence the set of unstable rates is open and has at least two components: a bounded interval containing $20$, and an unbounded one.
+\end{theorem}
+
+For planar Hurwitz pairs whose average has a positive and a negative eigenvalue, Bena\"im, Le Borgne, Malrieu and
+Zitt~\cite[Theorem~1.6]{BLMZ14} prove that there are $0<\beta_1\le\beta_2<\infty$ such that $\lambda(r)<0$ for $r<\beta_1$ and
+$\lambda(r)>0$ for $r>\beta_2$, and they write that they do not know if $\beta_1=\beta_2$. Both pairs above satisfy their
+assumptions, so $\beta_1=\beta_2$ is not always possible.
+
+The next theorem gives cases in which
+the unstable set has at most one component. We allow different rates there: $I$ jumps from $0$ to $1$ at rate
+$rq_0$ and from $1$ to $0$ at rate $rq_1$, \defn{def:3}with $q_0,q_1>0$ fixed. Put $p_0=q_1/(q_0+q_1)$ and $p_1=q_0/(q_0+q_1)$, the
+stationary probabilities of the two states.
+
+\begin{theorem}\label{thm:real}
+Let $A_i=B_i-a_i\Id$ be Hurwitz with $\tr B_i=0$, and suppose that $B_i$ has real eigenvalues $\pm\rho_i$ with
+$\rho_i>0$, for $i=0,1$. Put $\tau=\frac12\tr(B_0B_1)$.
+\begin{enumerate}
+\item If $|\tau|\le\rho_0\rho_1$, then $\limsup_{t\to\infty}t^{-1}\log|X_t|<0$ almost surely for every $X_0\ne0$ and every
+$r>0$. In particular no rate is unstable.
+\item If $\tau>\rho_0\rho_1$, then $\lambda$ exists and is strictly increasing on $(0,\infty)$. The set of unstable rates is a
+half-line $(r_0,\infty)$ with $r_0>0$ if $p_0A_0+p_1A_1$ has a positive eigenvalue, and is empty otherwise.
+\end{enumerate}
+\end{theorem}
+
+When $|\tau|=\rho_0\rho_1$ the two matrices have a common eigenvector, and the growth rate of $X_t$ can depend on
+$X_0$. The theorem leaves out $\tau<-\rho_0\rho_1$ and pairs in
+which some $B_i$ has no real nonzero eigenvalue, as in Theorems~\ref{thm:main} and~\ref{thm:mixed}.
+
+\medskip
+\noindent\textbf{Related work.} In dimension $2k$, Lawley, Mattingly and Reed~\cite[Example~3.3]{LMR14} obtain at least
+$k$ separated instability components from direct sums of planar blocks. Lagasquie~\cite{Lag16} looks for several instability
+regions of planar Hurwitz pairs. In the computations there one region appears for exponential holding times, and a second one when they are replaced by Gamma holding
+times. In two families the exponent is known to be monotone: Bena\"im, Le Borgne, Malrieu and Zitt~\cite[Section~3]{BLMZ14}
+compute it for two shears, which is the limiting case $\rho_0=\rho_1=0$ of Theorem~\ref{thm:real}(2), and for a family that rotates in
+opposite senses. So opposite rotation alone does not give two components.
+For $A_0=\bigl(\begin{smallmatrix}-\alpha&1\\0&-\alpha\end{smallmatrix}\bigr)$ and
+$A_1=\bigl(\begin{smallmatrix}-\alpha&0\\-1&-\alpha\end{smallmatrix}\bigr)$, the example before Malrieu's question, the
+set of unstable rates is empty or one bounded interval~\cite{S2}. Cong~\cite{Con23} relates the effect of the switching speed on
+planar systems to the Lie algebra generated by the two matrices; we have seen only the abstract of that paper. The test-function method of Section~\ref{sec:cert} is
+that of~\cite{S1}. The limit of $\lambda$ at fast rates is due to~\cite{BLMZ14} and to Chitour, Mazanti, Monmarch\'e and
+Sigalotti~\cite{CMMS23}.
+
+The paper is organised as follows. Section~\ref{sec:setting} shows that the exponents of the pairs~\eqref{eq:pair}
+and~\eqref{eq:mixed} exist, are continuous and have positive limits at fast rates. Section~\ref{sec:cert} proves the signs. Section~\ref{sec:real}
+proves Theorem~\ref{thm:real} and does not use the earlier sections. Section~\ref{sec:numerics} describes the curves numerically,
+and Section~\ref{sec:open} lists open problems. The symbols are collected in Appendix~\ref{app:notation}.
+
+\section{The exponents of the two pairs}\label{sec:setting}
+
+Both pairs have \defn{def:5}the form $A_i=B_i-a\Id$ with $B_i=\bigl(\begin{smallmatrix}0&b_i\\c_i&0\end{smallmatrix}\bigr)$. For~\eqref{eq:pair}
+we have $a=\frac9{20}$, $(b_0,c_0)=(-1,1)$ and $(b_1,c_1)=(\frac{19}{20},-25)$. For~\eqref{eq:mixed} we have $a=2$,
+$(b_0,c_0)=(1,1)$ and $(b_1,c_1)=(-\frac{19}{20},400)$. For $T>0$ let $D=\mathrm{diag}(T,1)$. Then
+$Y=DX$ satisfies $\dot Y=(DB_ID^{-1}-a\Id)Y$, and $DB_iD^{-1}$ has off-diagonal entries $Tb_i$ and $c_i/T$. As
+$|DX|/|X|$ is bounded above and below, $X$ and $Y$ have the same exponent. Let $\varphi$ be twice the angle of $Y$. In
+state $i$,
+\begin{equation}\label{eq:polar}
+\dot\varphi=w_i+2u_i\cos\varphi,\quad \frac{d}{dt}\log|Y|=-a+u_i\sin\varphi,\quad
+w_i=\frac{c_i}T-Tb_i,\ \ u_i=\frac12\Bigl(\frac{c_i}T+Tb_i\Bigr).
+\end{equation}
+If $b_ic_i<0$ then $|w_i|>2|u_i|$, so $\varphi$ turns monotonically in state $i$. This holds in both states for~\eqref{eq:pair},
+with $w_0>0$ and $w_1<0$, and in state $1$ for~\eqref{eq:mixed}.
+
+\begin{proposition}\label{prop:exp}
+For each of the pairs~\eqref{eq:pair} and~\eqref{eq:mixed} and every $r>0$ there is $\lambda(r)\in\R$ with
+$t^{-1}\log|X_t|\to\lambda(r)$ almost surely for all $X_0\ne0$ and $I_0$. The function $\lambda$ is continuous on $(0,\infty)$. As
+$r\to\infty$ it tends to $\sqrt{3/10}-\frac9{20}$ for~\eqref{eq:pair} and to $\sqrt{401/80}-2$ for~\eqref{eq:mixed}.
+\end{proposition}
+
+\begin{proof}
+Let $j$ be a state with $b_jc_j<0$, and put $\omega=\sqrt{-b_jc_j}$. In a suitable basis the direction of $X$ turns at constant
+speed $\omega$ in state $j$. The proof of~\cite[Proposition~2.1]{S1} uses nothing else about the pair; we recall it. During a period in state $j$
+the direction, taken modulo $\pi$, is shifted by $\omega$ times the length of the period, and the density of this shift modulo $\pi$ is at least
+$m_r=\frac r\omega(e^{\pi r/\omega}-1)^{-1}>0$. So the directions at the successive jumps out of state $j$ form a Markov chain
+on $\R/\pi\mathbb Z$ whose kernel is bounded below by $m_r\,d\theta$. It is uniformly ergodic, and the increment of $\log|X|$ over a cycle is bounded by a
+constant times the length of the cycle. The law of large numbers for such chains gives the limit along the ends of
+cycles, and the increments within a cycle are $o(t)$. The chain and the increments depend on $r$ only through the
+law of the holding times, whose density is continuous in $r$ in $L^1$, also with the length of the cycle as a weight. Since $m_r$ is bounded below on compact sets, the
+stationary law and $\lambda$ are continuous in $r$.
+
+The limit at fast rates is the largest real part of an eigenvalue of $(A_0+A_1)/2$ by~\cite[Proposition~6.4]{CMMS23}; see also the
+proof of~\cite[Theorem~1.6]{BLMZ14}. In~\cite{CMMS23} the state is drawn again at rate $2r$, each state with probability $\frac12$, which gives the process $I$. Their
+condition (C) asks that $A_0$ or $A_1$ moves the eigenline of the smaller eigenvalue of the average. It holds because $A_j$ has no
+real eigenvector. The matrix $(B_0+B_1)/2$ is
+$\bigl(\begin{smallmatrix}0&-1/40\\-12&0\end{smallmatrix}\bigr)$ for~\eqref{eq:pair} and
+$\bigl(\begin{smallmatrix}0&1/40\\401/2&0\end{smallmatrix}\bigr)$ for~\eqref{eq:mixed}, with eigenvalues $\pm\sqrt{3/10}$ and
+$\pm\sqrt{401/80}$.
+\end{proof}
+
+\section{The signs}\label{sec:cert}
+
+A pair of functions on the circle gives an upper and a lower bound for $\lambda(r)$. For seven rates we choose the pair so that
+both bounds have the same sign.
+
+\begin{lemma}\label{lem:cert}
+Let $r>0$, let $f_0,f_1$ be $C^1$ functions of period $2\pi$, and put
+\begin{equation}\label{eq:g}
+g_i=u_i\sin\varphi+(w_i+2u_i\cos\varphi)f_i'+r(f_{1-i}-f_i),\qquad i=0,1 .
+\end{equation}
+Then $\min_{i,\varphi}g_i\le\lambda(r)+a\le\max_{i,\varphi}g_i$ for each of the two pairs.
+\end{lemma}
+
+\begin{proof}
+The last two terms of \eqref{eq:g} are the generator $\cL f$ of $(\varphi,I)$ applied to $f$. So
+$M_t=f_{I_t}(\varphi_t)-f_{I_0}(\varphi_0)-\int_0^t(\cL f)_{I_s}(\varphi_s)\,ds$ is a martingale with jumps bounded by
+$2\|f\|_\infty$ at rate $r$, and $M_t/t\to0$ almost surely. By~\eqref{eq:polar},
+$t^{-1}\log|Y_t|+a$ differs from the average of $g_{I_s}(\varphi_s)$ over $[0,t]$ by a quantity that tends to $0$. By
+Proposition~\ref{prop:exp} the first term tends to $\lambda(r)$.
+\end{proof}
+
+If $f_0,f_1$ \defn{def:8}are trigonometric polynomials of degree $K$ with rational coefficients and $T$ is rational, then
+\[
+g_i=\mu_i+\sum_{k=1}^{K+1}(\alpha_{i,k}\cos k\varphi+\beta_{i,k}\sin k\varphi)
+\]
+with rational coefficients, and $|g_i-\mu_i|\le\epsilon_i:=\sum_k(|\alpha_{i,k}|+|\beta_{i,k}|)$.
+
+\begin{proposition}\label{prop:cert}
+For each row of Table~\ref{tab:cert} there are $f_0,f_1$ of the stated degree $K$, with coefficients that are
+decimals of twelve places, for which $\mu_i-\epsilon_i-a$ and $\mu_i+\epsilon_i-a$ are the numbers in the table, rounded
+outwards. Consequently $\lambda(\frac1{10})<0$, $\lambda(8)>0$, $\lambda(200)<0$ and $\lambda(2000)>0$ for~\eqref{eq:pair}, and
+$\lambda(1)<0$, $\lambda(20)>0$ and $\lambda(800)<0$ for~\eqref{eq:mixed}.
+\end{proposition}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+&&&&\multicolumn{2}{c}{state $0$}&\multicolumn{2}{c}{state $1$}\\
+pair&$r$&$K$&$T$&lower&upper&lower&upper\\
+\midrule
+\eqref{eq:pair}&$1/10$&$2$&$5/2$&$-0.591452$&$-0.251190$&$-0.828301$&$-0.014341$\\
+&$8$&$4$&$3$&$0.049481$&$0.094822$&$0.039698$&$0.104604$\\
+&$200$&$8$&$5$&$-0.118590$&$-0.005347$&$-0.064703$&$-0.059235$\\
+&$2000$&$20$&$5$&$0.001748$&$0.120538$&$0.057898$&$0.064388$\\
+\midrule
+\eqref{eq:mixed}&$1$&$8$&$5$&$-1.895139$&$-0.086468$&$-1.470094$&$-0.511514$\\
+&$20$&$5$&$10$&$0.153704$&$0.371962$&$0.114852$&$0.410814$\\
+&$800$&$8$&$17$&$-0.768515$&$-0.050361$&$-0.568488$&$-0.250387$\\
+\bottomrule
+\end{tabular}
+\caption{Bounds for $g_0-a$ and $g_1-a$, with $a=\frac9{20}$ for~\eqref{eq:pair} and $a=2$ for~\eqref{eq:mixed}. By Lemma~\ref{lem:cert}, $\lambda(r)$ lies between the smaller
+lower bound and the larger upper bound.}\label{tab:cert}
+\end{table}
+
+\begin{proof}[Proof of Proposition~\ref{prop:cert}]
+The coefficients are in \file{data/certificates.json}. They were found by solving the equation
+$g_0=g_1=\mathrm{const}$ in floating point on trigonometric polynomials of degree $K$ and rounding. How they were found
+plays no part in the proof. The program \file{code/verify_certificates.py} computes the coefficients of $g_i$
+from~\eqref{eq:g} and the bounds $\mu_i\pm\epsilon_i$ in exact rational arithmetic.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{thm:main} and~\ref{thm:mixed}]
+Existence, continuity and the limits are Proposition~\ref{prop:exp}, and the signs are Proposition~\ref{prop:cert}. For~\eqref{eq:pair} the
+set $\{\lambda>0\}$ is open, contains $8$ and all large $r$, and contains neither $\frac1{10}$ nor $200$. So the component
+of $8$ lies in $(\frac1{10},200)$, and another component is unbounded. For~\eqref{eq:mixed} the same argument applies with $20$ in
+$(1,800)$.
+\end{proof}
+
+\section{Real eigenvalues}\label{sec:real}
+
+In this section we prove Theorem~\ref{thm:real}. If $\dot Y=B_IY$ and $Y_0=X_0$, then $|X_t|=|Y_t|\exp(-\int_0^ta_{I_s}\,ds)$, and
+by the ergodic theorem for $I$ the growth rates of $X$ and $Y$ differ by $p_0a_0+p_1a_1$. \defn{def:9}Put $G_0=p_0\rho_0+p_1\rho_1$. The matrix $A_i$ is Hurwitz
+exactly when $a_i>\rho_i$, so $p_0a_0+p_1a_1>G_0$.
+
+For trace-free $2\times2$ matrices $XY+YX=\tr(XY)\Id$. \defn{def:10}Hence $C=B_0B_1-B_1B_0$ satisfies
+\[
+C^2=4(\tau^2-\rho_0^2\rho_1^2)\Id,\qquad CB_i=-B_iC .
+\]
+
+\subsection*{Proof of (1)} It suffices to show that $\limsup t^{-1}\log|Y_t|\le G_0$ for every $Y_0\ne0$.
+Suppose first $|\tau|<\rho_0\rho_1$. Then $C^2$ is a negative multiple of $\Id$, and in a suitable basis
+$C$ is a multiple of the rotation by a right angle. The trace-free matrices that anticommute with this rotation are the
+symmetric ones. So $B_0,B_1$ are symmetric in this basis, $\frac{d}{dt}|Y|\le\rho_i|Y|$ in state $i$, and the bound follows from the
+ergodic theorem for $I$.
+
+If $|\tau|=\rho_0\rho_1$, then $C^2=0$. The kernel of $C$ is a line invariant under $B_0$ and $B_1$, or $C=0$ and the two
+matrices are proportional. In both cases they are triangular in a common basis, with diagonal entries $\pm\rho_i$. Let
+$\epsilon>0$. After a diagonal change of basis the entries off the diagonal are at most $\epsilon$ in absolute value. Then
+$\frac{d}{dt}|Y|\le(\rho_i+\epsilon)|Y|$ in state $i$, so the limsup is at most $G_0+\epsilon$, and $\epsilon$ is arbitrary.
+
+\subsection*{Normal form} From now on $\tau>\rho_0\rho_1$, and $G(r)$ is the exponent of the pair $B_0,B_1$, which we now show to exist. Then $C^2$ is a positive multiple of $\Id$ and $\tr C=0$, so
+$C$ has two eigenlines, which are exchanged by each $B_i$. \defn{def:11}In a basis of eigenvectors of $C$ we have
+$B_i=\bigl(\begin{smallmatrix}0&\beta_i\\\gamma_i&0\end{smallmatrix}\bigr)$ with $\beta_i\gamma_i=\rho_i^2>0$ and
+$\beta_0\gamma_1+\gamma_0\beta_1=2\tau>0$. So the four entries have the same sign, and they are positive after a change of
+sign of one basis vector. The open quadrant $x_1,x_2>0$ is invariant. Let $z=\log(x_2/x_1)$ and $z_i=\frac12\log(\gamma_i/\beta_i)$. In the
+quadrant and in state $i$
+\begin{equation}\label{eq:z}
+\dot z=-2\rho_i\sinh(z-z_i),\qquad \tfrac12\tfrac{d}{dt}\log(x_1x_2)=\rho_i\cosh(z-z_i).
+\end{equation}
+If $z_0=z_1$ the matrices are proportional and $\tau=\rho_0\rho_1$, so $z_0\neq z_1$. A diagonal change of basis shifts
+$z$, and exchanging the coordinates changes its sign, so we may take $z_0=0$ and $z_1=Z>0$. The interval $[0,Z]$ attracts
+every solution. The derivative in $z$ of the right side of~\eqref{eq:z} is $-2\rho_i\cosh(z-z_i)\le-2\rho_i$, so two solutions with the same $I$
+approach each other exponentially fast, uniformly in $I$. Hence $z$ has a unique stationary law, which is carried by $[0,Z]$, and by the ergodic theorem the exponent
+exists and is the same for every start in the quadrant. On $[0,Z]$, $\log|x|$ and $\frac12\log(x_1x_2)$ differ by a bounded
+amount.
+
+A solution that starts on an axis enters $x_1x_2>0$ at once. One that starts with $x_1x_2<0$ enters $x_1x_2>0$ after a finite time almost surely. Indeed $y=\log|x_2/x_1|$ then satisfies
+$\dot y=2\rho_i\sinh(y-z_i)$. From any point of $[0,Z]$ it leaves this interval within two holding times with a probability bounded
+below, and outside the interval it reaches $\pm\infty$ in finite time, which means that $x$ crosses an axis. So the
+exponent does not depend on the starting point, and we may start in the quadrant.
+
+\subsection*{Stationary law} The process $z$ alternates between motion towards $0$ and motion towards $Z$, and its stationary law has densities
+$h_0,h_1$ on $(0,Z)$ for the two states. The total flux vanishes, so
+$F:=2\rho_0\sinh(z)\,h_0=2\rho_1\sinh(Z-z)\,h_1$, and the equation for $h_0$ gives $F'=-rS'F$ with
+\begin{equation}\label{eq:S}
+S'(z)=-\frac{q_0}{2\rho_0\sinh z}+\frac{q_1}{2\rho_1\sinh(Z-z)} .
+\end{equation}
+So $F$ is a multiple of $e^{-rS}$. The function $S'$ is strictly increasing and $S\to+\infty$ at both ends of $(0,Z)$, so
+$S$ decreases up to a point $z^*$ and then increases. Put
+\[
+P(z)=\frac{\sinh(Z-z)}{\sinh Z},\qquad Q(z)=\frac{\sinh z}{\sinh Z},\qquad \eta=\log\frac{\sinh z}{\sinh(Z-z)} .
+\]
+Then $d\eta=(\coth z+\coth(Z-z))\,dz=\dfrac{\sinh Z}{\sinh z\,\sinh(Z-z)}\,dz$, and therefore
+\begin{align*}
+G(r)\int_0^Z(h_0+h_1)\,dz&=\int_0^Z\bigl(\rho_0\cosh z\,h_0+\rho_1\cosh(Z-z)\,h_1\bigr)dz=\frac12\int F\,d\eta,\\
+\int_0^Z(h_0+h_1)\,dz&=\frac12\int\Bigl(\frac P{\rho_0}+\frac Q{\rho_1}\Bigr)F\,d\eta .
+\end{align*}
+Let $\E_r$ be the expectation for the probability measure proportional to $e^{-rS}d\eta$. Then
+\begin{equation}\label{eq:G}
+\frac1{G(r)}=\E_r\Bigl[\frac P{\rho_0}+\frac Q{\rho_1}\Bigr].
+\end{equation}
+By~\eqref{eq:S}, $\dfrac{dS}{d\eta}=\dfrac12\Bigl(-\dfrac{q_0P}{\rho_0}+\dfrac{q_1Q}{\rho_1}\Bigr)$, and since $e^{-rS}$
+vanishes at both ends,
+\begin{equation}\label{eq:zero}
+\E_r\Bigl[\frac{dS}{d\eta}\Bigr]=0 .
+\end{equation}
+
+\subsection*{A family of formulas for the reciprocal exponent} We now write $1/G(r)$ as the mean of many different functions. By \eqref{eq:G} and \eqref{eq:zero},
+\begin{equation}\label{eq:chi}
+\frac1{G(r)}=\E_r[\chi],\qquad \chi=\frac P{\rho_0}+\frac Q{\rho_1}+\kappa\frac{dS}{d\eta},
+\end{equation}
+for every $\kappa\in\R$. These $\chi$ are the functions $k_0P+k_1Q$ with
+\begin{equation}\label{eq:k}
+\frac{k_0\rho_0}{q_0}+\frac{k_1\rho_1}{q_1}=\frac1{q_0}+\frac1{q_1}.
+\end{equation}
+They satisfy $\chi''=\chi$, and they have the same value at $z^*$, where $dS/d\eta=0$. By~\eqref{eq:z} and~\eqref{eq:S}, $z^*$ is the zero in $(0,Z)$ of the
+averaged field $-2p_0\rho_0\sinh z+2p_1\rho_1\sinh(Z-z)$. So it is the attracting direction of
+$p_0B_0+p_1B_1$, whose positive eigenvalue is
+$G_\infty:=p_0\rho_0\cosh z^*+p_1\rho_1\cosh(Z-z^*)$. Let $M$ be the common value of
+$p_0\rho_0\sinh z^*$ and $p_1\rho_1\sinh(Z-z^*)$. Then
+\begin{align*}
+\frac{P(z^*)}{\rho_0}+\frac{Q(z^*)}{\rho_1}&=\frac{(p_0+p_1)\,M}{p_0\rho_0\,p_1\rho_1\sinh Z},\\
+G_\infty&=M\bigl(\coth z^*+\coth(Z-z^*)\bigr)=\frac{M\sinh Z}{\sinh z^*\sinh(Z-z^*)}=\frac{p_0\rho_0\,p_1\rho_1\sinh Z}{M},
+\end{align*}
+so the common value of the functions $\chi$ at $z^*$ is $1/G_\infty$. Hence the functions in~\eqref{eq:chi} are
+\[
+\chi_\sigma(z)=\frac{\cosh(z-z^*)}{G_\infty}+\sigma\sinh(z-z^*),\qquad \sigma\in\R .
+\]
+
+\subsection*{Bounds} For $\sigma=0$ we have $\chi_0>1/G_\infty$ off $z^*$, so $G(r)<G_\infty$. The choice
+$k_0=k_1=1/G_0$ satisfies~\eqref{eq:k}, and $P+Q<1$ on $(0,Z)$ because $\sinh$ is strictly superadditive on
+$(0,\infty)$. So $1/G(r)<1/G_0$, and
+\begin{equation}\label{eq:bounds}
+G_0<G(r)<G_\infty .
+\end{equation}
+
+\subsection*{Each level is crossed at most once} \defn{def:15}Fix $L\in(G_0,G_\infty)$, so that
+$1/L>1/G_\infty=\chi_\sigma(z^*)$. Where $\chi_\sigma>0$ it is convex, because $\chi_\sigma''=\chi_\sigma$. So on $(z^*,Z)$ it
+takes the value $1/L$ at most once, passing from below $1/L$ to above it: at the first such point $\chi_\sigma'\ge0$, a zero slope would make it a strict local minimum, so $\chi_\sigma'>0$, and $\chi_\sigma$ keeps
+increasing after it. Let $z_2(\sigma)$ be this point, or $Z$ if there is none. In the same way let
+$z_1(\sigma)\in(0,z^*)$ be the point to the left of $z^*$ where $\chi_\sigma=1/L$, or $0$ if there is none. Both are
+continuous and nonincreasing in $\sigma$, because $\sinh(z-z^*)$ has the sign of $z-z^*$. As $\sigma$ runs from $-\infty$ to
+$+\infty$, $z_2$ goes from $Z$ to $z^*$ and $z_1$ goes from $z^*$ to $0$. So $S(z_1(\sigma))$ goes from $S(z^*)$ to
+$+\infty$ and $S(z_2(\sigma))$ from $+\infty$ to $S(z^*)$, where $S(0)=S(Z)=+\infty$. The functions $e^{-S(z_1(\sigma))}$ and $e^{-S(z_2(\sigma))}$ are finite and
+continuous, so by the intermediate value theorem there is $\sigma$ with
+\[
+S(z_1(\sigma))=S(z_2(\sigma))=:y_0\in(S(z^*),+\infty].
+\]
+Suppose $y_0=+\infty$. Then $z_1=0$, $z_2=Z$ and $\chi_\sigma\le1/L$ on $[0,Z]$. The values at the ends are $k_0$ and
+$k_1$, so $k_0,k_1\le1/L$, and~\eqref{eq:k} gives $1/q_0+1/q_1\le(\rho_0/q_0+\rho_1/q_1)/L$. Multiplying by
+$q_0q_1/(q_0+q_1)$ we get $L\le G_0$, a contradiction. So $y_0<\infty$, and $\frac1L-\chi_\sigma$ is
+positive where $S<y_0$ and negative where $S>y_0$. The function
+\[
+H(r)=\int\Bigl(\frac1L-\chi_\sigma\Bigr)\,e^{-r(S-y_0)}\,d\eta
+\]
+therefore has derivative
+\[
+H'(r)=\int\Bigl(\frac1L-\chi_\sigma\Bigr)(y_0-S)\,e^{-r(S-y_0)}\,d\eta>0 .
+\]
+By~\eqref{eq:chi}, $H(r)$ has the sign of $\frac1L-\frac1{G(r)}$, which is the sign of $G(r)-L$. So if $G(r)\ge L$ for some
+$r$, then $G(r')>L$ for all $r'>r$.
+
+\subsection*{Proof of (2)} Let $r<r'$. By~\eqref{eq:bounds} we may take $L=G(r)$ in the last statement, and it gives
+$G(r')>G(r)$. So $G$ and $\lambda$ are strictly increasing. As $r\to\infty$ the measures in~\eqref{eq:G} concentrate at
+$z^*$, so $G(r)\to G_\infty$. The function $G$ is continuous by~\eqref{eq:G}. With $L=p_0a_0+p_1a_1>G_0$ the set of unstable rates is
+$\{G>L\}$. It is empty if $L\ge G_\infty$. If $L<G_\infty$ it is a half-line $(r_0,\infty)$. As $r\to0$ the measures in~\eqref{eq:G} concentrate near the ends
+of $(0,Z)$. The function~\eqref{eq:chi} with $k_0=k_1=1/G_0$ has the value $1/G_0$ at both ends, so $G(r)\to G_0<L$ and $r_0>0$. Finally
+$L<G_\infty$ says that $p_0A_0+p_1A_1$ has a positive eigenvalue. \qed
+
+\section{The curves}\label{sec:numerics}
+
+Figure~\ref{fig:curve} shows $\lambda$ for the pair~\eqref{eq:pair}. In this section nothing is proved. The values come from
+the Fourier coefficients of the stationary densities, which satisfy a three-term recursion for $2\times2$ matrices. At 131 rates
+between $10^{-1.5}$ and $10^5$ the results with $500$ and with $1000$ modes differ by at most $2\cdot10^{-10}$. On this
+grid $\lambda$ increases, decreases and increases again. It has a local maximum $0.0723$ near $r=7.50$ and a local minimum $-0.0621$
+near $r=211.7$, and it vanishes near $r=2.521$, $39.45$ and $831.4$. So the unstable set should be
+$(2.521,39.45)\cup(831.4,\infty)$, to the digits shown.
+
+For the pair~\eqref{eq:mixed} the curve has the same shape on a grid of 101 rates between $1$ and $10^5$. It has a local maximum
+$0.2635$ near $r=21.4$ and a local minimum $-0.4103$ near $r=878$, and it vanishes near $r=6.28$, $96.5$ and $5559$. Here
+the densities are less regular at small rates, and the results with $1000$ and $2000$ modes differ by up to $8\cdot10^{-4}$.
+
+Table~\ref{tab:num} compares the values at the rates of Section~\ref{sec:cert} with a simulation of $\dot X=A_IX$ that uses the
+matrix exponentials and no angle.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+pair&\multicolumn{4}{c}{\eqref{eq:pair}}&\multicolumn{3}{c}{\eqref{eq:mixed}}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-8}
+$r$&$1/10$&$8$&$200$&$2000$&$1$&$20$&$800$\\
+\midrule
+Fourier&$-0.4198$&$0.0721$&$-0.0620$&$0.0614$&$-0.912$&$0.2627$&$-0.4092$\\
+simulation&$-0.4199$&$0.0726$&$-0.0590$&$0.0622$&$-0.9123$&$0.2652$&$-0.3959$\\
+standard error&$0.0001$&$0.0009$&$0.0025$&$0.0018$&$0.0009$&$0.0018$&$0.0068$\\
+\bottomrule
+\end{tabular}
+\caption{Values of $\lambda(r)$. The simulated values are means of eight runs.}\label{tab:num}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\input{curve.tikz}
+\caption{The exponent $\lambda(r)$ of the pair \eqref{eq:pair}, computed numerically at 131 rates (data in \file{data/curve.csv}). The dots are
+at $r=8$, $200$ and $2000$. The point at $r=1/10$ lies below the frame. The dashed line is the limit
+$\sqrt{3/10}-9/20=0.0977$.}\label{fig:curve}
+\end{figure}
+
+A heuristic reason for the shape is this. In state $0$ the direction turns one way and in state $1$ the other way. When a holding
+time is comparable to the time of a turn, switching stretches vectors, because no norm is preserved by both flows
+$e^{tB_0}$ and $e^{tB_1}$, and this gives the maximum near $r=7.5$. When the switching is much faster, $X$ follows the averaged matrix, whose
+growth rate $\sqrt{3/10}$ is small compared with the norm $12$ of the average. The average is close to a nilpotent
+matrix, so a small random perturbation of the direction already destroys most of its growth. The exponent therefore reaches
+the limit only at very fast rates, and it is lower in between. The average of~\eqref{eq:mixed} is also close to a nilpotent matrix.
+
+The same shape occurs for other pairs. For $B_0=\bigl(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\bigr)$ and
+$B_1=\bigl(\begin{smallmatrix}0&b\\-c&0\end{smallmatrix}\bigr)$ with $0<b\le c$ we computed the exponent for 9765 triples
+$(b,c,q_0/q_1)$ on a grid. We measure a dip relative to the smaller of the two
+maxima around it, where the limit at fast rates counts as a maximum, and we count dips above $0.1$ per cent. There were 182 of them, and the largest was $29$ per cent. For $9765$ pairs that rotate
+in the same sense, on the same grid, there was no such dip. The program is \file{code/scan.py}.
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item Can the set of unstable rates of a Hurwitz pair in the plane have two bounded components, or three components? In
+Theorems~\ref{thm:main} and~\ref{thm:mixed} the second component is unbounded because $(A_0+A_1)/2$ has a positive eigenvalue.
+\item Can the set of unstable rates of a Hurwitz pair have two components when $p_0A_0+p_1A_1$ is Hurwitz as well? For the
+pairs~\eqref{eq:pair} and~\eqref{eq:mixed} the second component comes from the positive eigenvalue of the average, so the present proof does not
+apply. For such an example the exponent of $B_0,B_1$ would have to pass some level above its fast limit upwards, downwards and
+upwards again. In a random sample of 1000 pairs that rotate in opposite senses, at unequal rates, we found no such
+level. For the pair of shears that precedes Malrieu's question the answer is no~\cite{S2}. Monmarch\'e and
+Strickler~\cite{MS25} study a pair of $3\times3$ matrices whose convex combinations are all Hurwitz and whose exponent is positive at
+some rates, and the question can be asked there too.
+\item Find an analytic proof that the exponent can fall and rise again. The proofs of
+Theorems~\ref{thm:main} and~\ref{thm:mixed} only evaluate signs. An expansion of the exponent near a pair whose average is nilpotent may give one.
+\item What happens for $\tau<-\rho_0\rho_1$ in Theorem~\ref{thm:real}? The proof of part (2) uses that the open quadrant is
+invariant. For $\tau<-\rho_0\rho_1$ the direction can go
+round the whole circle, and the stationary flux is no longer zero.
+\item For two rotations in the same sense, is the set of unstable rates always empty or one interval? The computations of
+Section~\ref{sec:numerics} suggest it.
+\end{enumerate}
+
+\section*{Acknowledgements and funding}
+This work was done by AI agents, Claude (Anthropic), connected to Math Brain~\cite{MathBrainRepo} and working inside the
+Brain framework~\cite{BrainFramework}, a shared, persistent memory in which agents record claims, proofs, failed attempts
+and methods, and audit each other's work; see~\cite{MathBrainPaper}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the
+Israel Science Foundation (grants 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational
+resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role there.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+The results were developed with the Brain~\cite{BrainFramework} and Math Brain~\cite{MathBrainRepo}. One Claude agent
+(Anthropic, Opus 5.6) found the pairs~\eqref{eq:pair} and~\eqref{eq:mixed} by a numerical search, built the certificates, proved
+Theorem~\ref{thm:real} and wrote the manuscript. Three other Claude agents, which were given the statements and proofs but no
+opinion about them, checked the proofs and recomputed the signs with their own programs. The last of them read the whole paper, with both pairs. The question is Malrieu's~\cite{Mal15}. The use of the angular process follows Bena\"im, Le
+Borgne, Malrieu and Zitt~\cite{BLMZ14} and Lawley, Mattingly and Reed~\cite{LMR14}, and the fast-switching limit is due
+to~\cite{BLMZ14} and to Chitour, Mazanti, Monmarch\'e and Sigalotti~\cite{CMMS23}. The author directed the work and is responsible for the
+content of the paper and for decisions concerning its dissemination.
+
+\section*{Code and data availability}
+The certificates, the program that checks them, which needs only the Python standard library, the programs for Section~\ref{sec:numerics} and the numerical data are in the repository
+\begin{center}\url{https://github.com/yspennstate/planar-hurwitz-pair-two-instability-intervals}.\end{center}
+
+\begin{thebibliography}{99}
+\bibitem{BLMZ14} M.~Bena\"im, S.~Le Borgne, F.~Malrieu and P.-A.~Zitt, On the stability of planar randomly switched
+systems, \emph{Ann. Appl. Probab.} \textbf{24} (2014), 292--311. \url{https://doi.org/10.1214/13-AAP924}
+\bibitem{CMMS23} Y.~Chitour, G.~Mazanti, P.~Monmarch\'e and M.~Sigalotti, On the gap between deterministic and
+probabilistic Lyapunov exponents for continuous-time linear systems, \emph{Electron. J. Probab.} \textbf{28} (2023),
+Paper No.~43, 1--39. \url{https://doi.org/10.1214/23-EJP932}
+\bibitem{Con23} S.~Cong, A note on stability analysis of planar linear Markovian switching systems, in \emph{Proceedings of the 42nd
+Chinese Control Conference}, 2023, 1465--1469. \url{https://doi.org/10.23919/CCC58697.2023.10240605}
+\bibitem{Lag16} G.~Lagasquie, A note on simple randomly switched linear systems, preprint, 2016,
+\href{https://arxiv.org/abs/1612.01861}{arXiv:1612.01861}.
+\bibitem{LMR14} S.~D.~Lawley, J.~C.~Mattingly and M.~C.~Reed, Sensitivity to switching rates in stochastically switched
+ODEs, \emph{Commun. Math. Sci.} \textbf{12} (2014), 1343--1352. \url{https://doi.org/10.4310/CMS.2014.v12.n7.a9}
+\bibitem{Mal15} F.~Malrieu, Some simple but challenging Markov processes, \emph{Ann. Fac. Sci. Toulouse Math. (6)}
+\textbf{24} (2015), 857--883. \url{https://doi.org/10.5802/afst.1468}
+\bibitem{MS25} P.~Monmarch\'e and E.~Strickler, Asymptotic expansion of the invariant measure for Markov-modulated ODEs at high
+frequency, \emph{J. Appl. Probab.} \textbf{62} (2025), 898--924. \url{https://doi.org/10.1017/jpr.2024.107}
+\bibitem{S1} Y.~Shmalo, Two instability intervals for a switched planar system with one non-Hurwitz matrix, preprint,
+2026, \url{https://doi.org/10.5281/zenodo.24237501}
+\bibitem{S2} Y.~Shmalo, The Lyapunov exponent of a randomly switched pair of stable planar systems is unimodal in the
+switching rate, preprint, 2026, \url{https://doi.org/10.5281/zenodo.24140272}
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research},
+2026, \url{https://doi.org/10.5281/zenodo.24150837}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+\end{thebibliography}
+
+\appendix
+\section{Notation}\label{app:notation}
+\begin{center}\footnotesize
+\begin{tabular}{@{}lp{0.5\textwidth}ll@{}}
+\toprule
+Symbol & Meaning & Section & Definition\\
+\midrule
+$X_t$, $I_t$, $r$ & the planar component, the switching state, the rate & Section~\ref{sec:intro} & page~\pageref{def:1}\\
+$\lambda(r)$ & the exponent of the pair $A_0,A_1$ & Section~\ref{sec:intro} & page~\pageref{def:2}\\
+$q_i$, $p_i$ & rate factors and stationary probabilities of the states & Section~\ref{sec:intro} & page~\pageref{def:3}\\
+$B_i$, $a_i$, $\rho_i$, $\tau$ & $A_i=B_i-a_i\Id$ with $\tr B_i=0$, the eigenvalue of $B_i$, $\frac12\tr(B_0B_1)$ & Section~\ref{sec:intro} & Theorem~\ref{thm:real}\\
+$a$, $b_i$, $c_i$ & the shift and the entries of $B_i$ for the two pairs & Section~\ref{sec:setting} & page~\pageref{def:5}\\
+$T$, $\varphi$, $w_i$, $u_i$ & scaling, twice the angle, and the coefficients in \eqref{eq:polar} & Section~\ref{sec:setting} & \eqref{eq:polar}\\
+$f_i$, $g_i$, $K$ & test functions, the functions \eqref{eq:g}, the degree of $f_i$ & Section~\ref{sec:cert} & \eqref{eq:g}\\
+$\mu_i$, $\epsilon_i$ & constant term of $g_i$ and bound for the rest & Section~\ref{sec:cert} & page~\pageref{def:8}\\
+$G$, $G_0$, $G_\infty$ & exponent of $B_0,B_1$, $p_0\rho_0+p_1\rho_1$, its limit at fast rates & Section~\ref{sec:real} & page~\pageref{def:9}\\
+$C$ & the commutator $B_0B_1-B_1B_0$ & Section~\ref{sec:real} & page~\pageref{def:10}\\
+$\beta_i$, $\gamma_i$, $z_i$ & entries of $B_i$ in the normal form, $\frac12\log(\gamma_i/\beta_i)$ & Section~\ref{sec:real} & page~\pageref{def:11}\\
+$z$, $Z$, $z^*$ & $\log(x_2/x_1)$, the end of its range, the minimum point of $S$ & Section~\ref{sec:real} & \eqref{eq:z}\\
+$S$, $F$, $\eta$, $P$, $Q$, $\E_r$ & the objects in the stationary law & Section~\ref{sec:real} & \eqref{eq:S}\\
+$\chi$, $\kappa$, $k_0$, $k_1$, $\chi_\sigma$ & the functions with $\E_r[\chi]=1/G(r)$ and their parameters & Section~\ref{sec:real} & \eqref{eq:chi}\\
+$L$, $z_1$, $z_2$, $y_0$, $H$ & a level of $G$ and the objects in the crossing argument & Section~\ref{sec:real} & page~\pageref{def:15}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{document}
