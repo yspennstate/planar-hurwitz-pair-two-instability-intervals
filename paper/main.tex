@@ -12,7 +12,6 @@
 \newcommand{\cL}{\mathcal{L}}
 \newcommand{\Id}{\mathrm{Id}}
 \newcommand{\tr}{\operatorname{tr}}
-\newcommand{\defn}[1]{\phantomsection\label{#1}}
 \setlength{\emergencystretch}{2.5em}
 \newcommand{\file}[1]{\nolinkurl{#1}}
 \hypersetup{pdftitle={Two instability intervals for a switched pair of planar Hurwitz matrices},pdfauthor={Yitzchak Shmalo}}
@@ -43,9 +42,9 @@ $\tr(B_0B_1)\ge-2\rho_0\rho_1$: the set of unstable rates is then empty or a hal
 
 \section{Introduction}\label{sec:intro}
 
-Let $A_0,A_1$ be real $2\times2$ matrices, \defn{def:1}let $(I_t)_{t\ge0}$ be the Markov process on $\{0,1\}$ that jumps from $0$ to
+Let $A_0,A_1$ be real $2\times2$ matrices, \phantomsection\label{def:1}let $(I_t)_{t\ge0}$ be the Markov process on $\{0,1\}$ that jumps from $0$ to
 $1$ and from $1$ to $0$ at rate $r>0$, and let $\dot X_t=A_{I_t}X_t$. When the limit
-$\lambda(r)=\lim_{t\to\infty}t^{-1}\log|X_t|$ \defn{def:2}exists almost surely and does not depend on $X_0\neq0$, call $r$
+$\lambda(r)=\lim_{t\to\infty}t^{-1}\log|X_t|$ \phantomsection\label{def:2}exists almost surely and does not depend on $X_0\neq0$, call $r$
 \emph{unstable} if $\lambda(r)>0$ and \emph{stable} if $\lambda(r)<0$. A matrix is Hurwitz if all its eigenvalues have
 negative real part. Lawley, Mattingly and Reed~\cite{LMR14} and Bena\"im, Le Borgne, Malrieu and Zitt~\cite{BLMZ14}
 showed that switching between two Hurwitz matrices in the plane can be unstable at some rates. After such an example
@@ -97,7 +96,7 @@ assumptions, so $\beta_1=\beta_2$ is not always possible.
 
 The next theorem gives cases in which
 the unstable set has at most one component. We allow different rates there: $I$ jumps from $0$ to $1$ at rate
-$rq_0$ and from $1$ to $0$ at rate $rq_1$, \defn{def:3}with $q_0,q_1>0$ fixed. Put $p_0=q_1/(q_0+q_1)$ and $p_1=q_0/(q_0+q_1)$, the
+$rq_0$ and from $1$ to $0$ at rate $rq_1$, \phantomsection\label{def:3}with $q_0,q_1>0$ fixed. Put $p_0=q_1/(q_0+q_1)$ and $p_1=q_0/(q_0+q_1)$, the
 stationary probabilities of the two states.
 
 \begin{theorem}\label{thm:real}
@@ -136,7 +135,7 @@ and Section~\ref{sec:open} lists open problems. The symbols are collected in App
 
 \section{The exponents of the two pairs}\label{sec:setting}
 
-Both pairs have \defn{def:5}the form $A_i=B_i-a\Id$ with $B_i=\bigl(\begin{smallmatrix}0&b_i\\c_i&0\end{smallmatrix}\bigr)$. For~\eqref{eq:pair}
+Both pairs have \phantomsection\label{def:5}the form $A_i=B_i-a\Id$ with $B_i=\bigl(\begin{smallmatrix}0&b_i\\c_i&0\end{smallmatrix}\bigr)$. For~\eqref{eq:pair}
 we have $a=\frac9{20}$, $(b_0,c_0)=(-1,1)$ and $(b_1,c_1)=(\frac{19}{20},-25)$. For~\eqref{eq:mixed} we have $a=2$,
 $(b_0,c_0)=(1,1)$ and $(b_1,c_1)=(-\frac{19}{20},400)$. For $T>0$ let $D=\mathrm{diag}(T,1)$. Then
 $Y=DX$ satisfies $\dot Y=(DB_ID^{-1}-a\Id)Y$, and $DB_iD^{-1}$ has off-diagonal entries $Tb_i$ and $c_i/T$. As
@@ -196,7 +195,7 @@ $t^{-1}\log|Y_t|+a$ differs from the average of $g_{I_s}(\varphi_s)$ over $[0,t]
 Proposition~\ref{prop:exp} the first term tends to $\lambda(r)$.
 \end{proof}
 
-If $f_0,f_1$ \defn{def:8}are trigonometric polynomials of degree $K$ with rational coefficients and $T$ is rational, then
+If $f_0,f_1$ \phantomsection\label{def:8}are trigonometric polynomials of degree $K$ with rational coefficients and $T$ is rational, then
 \[
 g_i=\mu_i+\sum_{k=1}^{K+1}(\alpha_{i,k}\cos k\varphi+\beta_{i,k}\sin k\varphi)
 \]
@@ -247,10 +246,10 @@ $(1,800)$.
 \section{Real eigenvalues}\label{sec:real}
 
 In this section we prove Theorem~\ref{thm:real}. If $\dot Y=B_IY$ and $Y_0=X_0$, then $|X_t|=|Y_t|\exp(-\int_0^ta_{I_s}\,ds)$, and
-by the ergodic theorem for $I$ the growth rates of $X$ and $Y$ differ by $p_0a_0+p_1a_1$. \defn{def:9}Put $G_0=p_0\rho_0+p_1\rho_1$. The matrix $A_i$ is Hurwitz
+by the ergodic theorem for $I$ the growth rates of $X$ and $Y$ differ by $p_0a_0+p_1a_1$. \phantomsection\label{def:9}Put $G_0=p_0\rho_0+p_1\rho_1$. The matrix $A_i$ is Hurwitz
 exactly when $a_i>\rho_i$, so $p_0a_0+p_1a_1>G_0$.
 
-For trace-free $2\times2$ matrices $XY+YX=\tr(XY)\Id$. \defn{def:10}Hence $C=B_0B_1-B_1B_0$ satisfies
+For trace-free $2\times2$ matrices $XY+YX=\tr(XY)\Id$. \phantomsection\label{def:10}Hence $C=B_0B_1-B_1B_0$ satisfies
 \[
 C^2=4(\tau^2-\rho_0^2\rho_1^2)\Id,\qquad CB_i=-B_iC .
 \]
@@ -267,7 +266,7 @@ $\epsilon>0$. After a diagonal change of basis the entries off the diagonal are 
 $\frac{d}{dt}|Y|\le(\rho_i+\epsilon)|Y|$ in state $i$, so the limsup is at most $G_0+\epsilon$, and $\epsilon$ is arbitrary.
 
 \subsection*{Normal form} From now on $\tau>\rho_0\rho_1$, and $G(r)$ is the exponent of the pair $B_0,B_1$, which we now show to exist. Then $C^2$ is a positive multiple of $\Id$ and $\tr C=0$, so
-$C$ has two eigenlines, which are exchanged by each $B_i$. \defn{def:11}In a basis of eigenvectors of $C$ we have
+$C$ has two eigenlines, which are exchanged by each $B_i$. \phantomsection\label{def:11}In a basis of eigenvectors of $C$ we have
 $B_i=\bigl(\begin{smallmatrix}0&\beta_i\\\gamma_i&0\end{smallmatrix}\bigr)$ with $\beta_i\gamma_i=\rho_i^2>0$ and
 $\beta_0\gamma_1+\gamma_0\beta_1=2\tau>0$. So the four entries have the same sign, and they are positive after a change of
 sign of one basis vector. The open quadrant $x_1,x_2>0$ is invariant. Let $z=\log(x_2/x_1)$ and $z_i=\frac12\log(\gamma_i/\beta_i)$. In the
@@ -342,7 +341,7 @@ $(0,\infty)$. So $1/G(r)<1/G_0$, and
 G_0<G(r)<G_\infty .
 \end{equation}
 
-\subsection*{Each level is crossed at most once} \defn{def:15}Fix $L\in(G_0,G_\infty)$, so that
+\subsection*{Each level is crossed at most once} \phantomsection\label{def:15}Fix $L\in(G_0,G_\infty)$, so that
 $1/L>1/G_\infty=\chi_\sigma(z^*)$. Where $\chi_\sigma>0$ it is convex, because $\chi_\sigma''=\chi_\sigma$. So on $(z^*,Z)$ it
 takes the value $1/L$ at most once, passing from below $1/L$ to above it: at the first such point $\chi_\sigma'\ge0$, a zero slope would make it a strict local minimum, so $\chi_\sigma'>0$, and $\chi_\sigma$ keeps
 increasing after it. Let $z_2(\sigma)$ be this point, or $Z$ if there is none. In the same way let
