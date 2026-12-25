@@ -1,5 +1,7 @@
 # Two instability intervals for a switched pair of planar Hurwitz matrices
 
+Zenodo: [doi:10.5281/zenodo.25565723](https://doi.org/10.5281/zenodo.25565723) (all versions).
+
 Yitzchak Shmalo
 
 Let I be a Markov process that jumps between 0 and 1 at rate r, and let X' = A_I X in the plane. F. Malrieu
